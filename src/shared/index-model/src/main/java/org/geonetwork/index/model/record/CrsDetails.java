@@ -6,6 +6,7 @@
 package org.geonetwork.index.model.record;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 
 /** Coordinate reference system. */
@@ -17,5 +18,6 @@ public class CrsDetails {
     private String name;
     private String url;
     /** Reference system type (eg. from MD_ReferenceSystemTypeCode), set by GeoNetwork 4.x indexing. */
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     private String type;
 }
