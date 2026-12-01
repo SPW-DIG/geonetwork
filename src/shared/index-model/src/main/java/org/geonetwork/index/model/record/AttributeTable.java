@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import java.util.List;
+import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -24,6 +25,9 @@ import lombok.Singular;
 public class AttributeTable {
     String name;
     String definition;
+    /** Multilingual definition, e.g. {"default": "...", "langfre": "..."}. */
+    Map<String, String> definitionObject;
+
     String code;
     String link;
     String type;
